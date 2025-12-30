@@ -15,7 +15,7 @@ storage:
   # - local: 本地 SQLite + TXT/HTML 文件
   # - remote: 远程云存储（S3 兼容协议，支持 R2/OSS/COS 等）
   # - auto: 自动选择（GitHub Actions 环境且配置了远程存储则用 remote，否则用 local）
-  backend: "auto"
+  backend: "local"
 
   # 数据格式选项
   formats:
@@ -162,25 +162,17 @@ weight:
 
 # name 可以定义任意名称，只具有显示作用，即使项目运行了几天后，忽然改掉 name 也不会影响代码的正常运行
 platforms:
-  - id: "toutiao"
-    name: "今日头条"
-  - id: "baidu"
-    name: "百度热搜"
-  - id: "wallstreetcn-hot"
-    name: "华尔街见闻"
-  - id: "thepaper"
-    name: "澎湃新闻"
-  - id: "bilibili-hot-search"
-    name: "bilibili 热搜"
+  - id: "cls-telegraph"
+    name: "财联社电报"
   - id: "cls-hot"
     name: "财联社热门"
-  - id: "ifeng"
-    name: "凤凰网"
-  - id: "tieba"
-    name: "贴吧"
-  - id: "weibo"
-    name: "微博"
-  - id: "douyin"
-    name: "抖音"
-  - id: "zhihu"
-    name: "知乎"
+  - id: "wallstreetcn-quick"
+    name: "华尔街见闻快讯"
+  - id: "wallstreetcn-hot"
+    name: "华尔街见闻最热"
+  - id: "jin10"
+    name: "金十数据"
+  - id: "xueqiu"
+    name: "雪球"
+  - id: "gelonghui"
+    name: "格隆汇"
