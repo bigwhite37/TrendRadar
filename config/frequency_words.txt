@@ -1,258 +1,59 @@
-# ═══════════════════════════════════════════════════════════════
-#                    TrendRadar 频率词配置文件
-#                         Version: 1.1.0
-# ═══════════════════════════════════════════════════════════════
-
-# 可视化配置编辑器地址: https://sansan0.github.io/TrendRadar/
-#
-# 凡是左侧有 # 的都是仅供阅读的说明性文字
-#
-# 这个文件用来设置你想关注的新闻关键词。
-# 系统会自动抓取包含这些关键词的热榜新闻推送给你。
-#
-# 文件分为两个区域：
-#   [GLOBAL_FILTER]  - 全局过滤区：排除不想看的内容
-#   [WORD_GROUPS]    - 词组定义区：设置想关注的关键词
-#
-# ═══════════════════════════════════════════════════════════════
-
-
-# ───────────────────────────────────────────────────────────────
-#                        全局过滤区
-# ───────────────────────────────────────────────────────────────
-# 在这里写入你不想看到的词，每行一个。
-# 包含这些词的新闻会被自动排除，不会出现在推送中。
-#
-# 使用方法：
-#   震惊              直接写词，包含"震惊"的新闻会被过滤
-#   /赌博|博彩/       用 /.../ 包裹可以匹配多个词（用 | 分隔）
-
+# Native TrendRadar v6.10 static discovery, 2026-10-01. Title matching only.
+# Empty lines separate groups; normal lines OR; all + lines AND.
+# No ! exclusions: v6.10 collects them across every group, unlike the docs.
+# No global exclusions. Raw capture and uncertain low-thinking review remain.
 [GLOBAL_FILTER]
-# 过滤标题党
-震惊
-
-
-
-# ───────────────────────────────────────────────────────────────
-#                        词组定义区
-# ───────────────────────────────────────────────────────────────
-# 在这里写入你想关注的关键词。
-# 每个词组用空行分隔，同一词组内的关键词是"或"的关系。
-#
-# ┌─────────────────────────────────────────────────────────────┐
-# │                      语法总览（快速参考）                      │
-# └─────────────────────────────────────────────────────────────┘
-#
-# 关键词语法：
-#   关键词            普通关键词，标题包含即匹配
-#   /正则/            正则表达式匹配（自动忽略大小写）
-#   关键词 => 别名    给关键词指定显示别名
-#   [组别名]          词组第一行，给整组指定别名
-#   +关键词           必须词，所有必须词都要匹配才算匹配
-#   !关键词           过滤词，匹配则排除该条新闻（仅限当前词组）
-#   @数字             限制该词组最多显示多少条
-#
-# 显示名称优先级：
-#   1. 有组别名 → 显示组别名
-#   2. 没有组别名 → 显示各行别名拼接（用 " / " 连接）
-#   3. 没有别名 → 显示关键词本身
-#
-#
-# ┌─────────────────────────────────────────────────────────────┐
-# │                      基础用法（推荐新手）                      │
-# └─────────────────────────────────────────────────────────────┘
-#
-# 1. 最简单：直接写关键词
-#    ────────────────────
-#    华为
-#
-#    效果：匹配所有包含"华为"的新闻
-#
-#
-# 2. 多个关键词归为一组
-#    ────────────────────
-#    华为
-#    鸿蒙
-#    任正非
-#
-#    效果：匹配包含"华为"或"鸿蒙"或"任正非"的新闻，统一显示为"华为 / 鸿蒙 / 任正非"
-#
-#
-# 3. 给词组起个名字（推荐）
-#    ────────────────────
-#    [华为]
-#    华为
-#    鸿蒙
-#    任正非
-#
-#    效果：同上，但显示名称为"华为"（更简洁）
-#
-#
-# ┌─────────────────────────────────────────────────────────────┐
-# │                      进阶用法（可选）                         │
-# └─────────────────────────────────────────────────────────────┘
-#
-# 4. 用正则表达式匹配多个词（一行搞定）
-#    ────────────────────
-#    /华为|鸿蒙|任正非/ => 华为
-#
-#    效果：匹配包含"华为"或"鸿蒙"或"任正非"的新闻，显示为"华为"
-#    说明：/.../ 里用 | 分隔多个词，=> 后面是显示名称
-#
-#    💡 不懂正则？问 AI：
-#       "帮我写一个正则表达式，匹配包含'华为'或'鸿蒙'或'任正非'的文本，
-#        格式要求：/正则/ => 显示名称"
-#
-#
-# 5. 精确匹配英文单词（避免误匹配）
-#    ────────────────────
-#    /\bAI\b/i => AI
-#
-#    说明：\b 表示单词边界，避免匹配到 "MAIL" 中的 "AI"
-#          /i 表示忽略大小写，"ai"、"AI"、"Ai" 都能匹配
-#
-#    💡 不懂正则？问 AI：
-#       "帮我写一个正则表达式，精确匹配英文单词'AI'（不匹配 MAIL 中的 AI），
-#        忽略大小写，格式要求：/正则/i => 显示名称"
-#
-#
-# 6. 排除特定内容
-#    ────────────────────
-#    [苹果公司]
-#    苹果
-#    !水果
-#    !果园
-#
-#    效果：匹配"苹果"但排除包含"水果"或"果园"的新闻
-#    说明：! 开头的词表示"排除"
-#
-#
-# 7. 限制显示条数
-#    ────────────────────
-#    [科技新闻]
-#    科技
-#    @5
-#
-#    效果：最多显示 5 条匹配的新闻
-#    说明：@数字 表示限制条数
-#
-#
-# 8. 必须同时包含多个词
-#    ────────────────────
-#    +苹果
-#    +发布会
-#
-#    效果：必须同时包含"苹果"和"发布会"才匹配
-#    说明：+ 开头的词表示"必须包含"
-#
-# ───────────────────────────────────────────────────────────────
 
 [WORD_GROUPS]
 
-# ═══════════════════════════════════════════════════════════════
-#                         企业与品牌
-# ═══════════════════════════════════════════════════════════════
+[macro_data]
+/国内生产总值|通胀|通缩|消费者物价|消费(?:者)?价格|生产者价格|采购经理|非农|就业|失业|薪资|工资增长|零售销售|工业产出|工业增加值|经济增长|经济衰退|经济展望|经济前景|经济报告|居民收入|消费者信心|消费信心|进出口数据|贸易顺差|贸易逆差|(?<![a-z0-9])(?:GDP|CPI|PPI|PCE|PMI|ISM|NFP|JOLTS|ADP)(?![a-z0-9])|(?<![a-z0-9])(?:inflation|deflation|recession|stagflation|employment|unemployment|payrolls?|jobless|wage growth|retail sales|industrial production|consumer confidence|economic (?:growth|outlook|report)|trade (?:balance|deficit|surplus))(?![a-z0-9])/
 
-/胖东来|于东来/ => 胖东来
+[monetary_rates_liquidity]
+/美联储|联储|人民银行|中国央行|央行|中央银行|欧洲央行|日本银行|日银|韩国银行|韩央行|货币政策|利率|加息|降息|降准|准备金|逆回购|公开市场操作|量化宽松|量化紧缩|流动性|美债|美国国债|十年(?:期)?(?:美债|国债)|国债收益率|债券收益率|收益率曲线|国债拍卖|期限溢价|联邦基金|鲍威尔|植田和男|(?<![a-z0-9])(?:FOMC|ECB|BOJ|BOK|PBOC|LPR|MLF|T-bills?|UST|QE|QT)(?![a-z0-9])|(?<![a-z0-9])(?:Federal Reserve|central bank|Bank of Japan|Bank of Korea|People.s Bank of China|interest rates?|rate (?:hikes?|cuts?|decision)|monetary policy|liquidity|Treasur(?:y|ies)|bond yields?|yield curve|ten.year|10.year|term premium|repo market|quantitative (?:easing|tightening))(?![a-z0-9])/
 
-/深度求索|幻方量化|梁文锋|\bDeepSeek\b/ => DeepSeek
+[fx_capital_flows]
+/汇率|外汇|人民币|离岸人民币|美元指数|美元|日元|韩元|欧元|英镑|港元|资本外流|资本流入|跨境资金|外汇干预|外汇储备|北向资金|南向资金|套息交易|(?<![a-z0-9])(?:DXY|USD|CNY|CNH|JPY|KRW|EURUSD|USDJPY|USDCNH|USDCNY|USDKRW)(?![a-z0-9])|(?<![a-z0-9])(?:dollar index|foreign exchange|forex|exchange rates?|yuan|renminbi|yen|Korean won|euro|currency (?:intervention|devaluation|depreciation|appreciation)|capital (?:flows?|outflows?|inflows?)|carry trade|FX reserves?)(?![a-z0-9])/
 
-/华为|任正非|余承东|鸿蒙|海思|昇腾|鲲鹏|\bHUAWEI\b|\bHarmonyOS\b|\bHiSilicon\b/ => 华为
+[fiscal_credit_property]
+/财政|赤字|政府预算|政府停摆|债务上限|地方债|专项债|特别国债|减税|税改|税收政策|刺激计划|信用风险|债务违约|债务重组|信用评级|银行危机|银行挤兑|存款保险|融资成本|房贷|房地产|地产政策|楼市|住宅销售|新屋销售|住房开工|国会拨款|联邦资金|(?<![a-z0-9])(?:fiscal|budget|government shutdown|debt ceiling|deficit|tax (?:cuts?|reform)|stimulus|credit (?:risk|rating|spread)|default|debt restructur|bank (?:failure|run|crisis)|mortgage|housing (?:starts|sales|policy)|real estate|federal funds|funds appropriated|withhold federal)(?![a-z0-9])/
 
-/比亚迪|王传福|方程豹|腾势|仰望|弗迪|刀片电池|云辇|\bBYD\b|\bDenza\b|\bYangwang\b/ => 比亚迪
+[trade_sanctions_regulation]
+/关税|制裁|出口管制|出口限制|实体清单|禁运|贸易战|贸易政策|贸易协议|自由贸易|反倾销|反补贴|海关|进口禁令|芯片禁令|投资限制|外资限制|反垄断|证券监管|证监会|金融监管|监管调查|监管处罚|数据安全|网络安全|隐私监管|法案|停业令|欧盟.{0,20}(?:质疑|监管|禁令)|(?<![a-z0-9])(?:CFIUS|CHIPS Act|SEC)(?![a-z0-9])|(?<![a-z0-9])(?:tariffs?|sanctions?|export (?:controls?|restrictions?|ban)|entity list|embargo|trade (?:war|deal|policy|agreement)|anti.dumping|antitrust|regulator|regulatory|securities fraud|cybersecurity|data (?:privacy|security)|cease.and.desist|injunction)(?![a-z0-9])/
 
-/大疆|汪滔|灵眸|如影|\bDJI\b|\bRoboMaster\b|\bMavic\b|\bZenmuse\b/ => 大疆
+[energy_commodities]
+/原油|石油|油价|油轮|天然气|液化天然气|能源供应|能源价格|能源危机|油气|炼油|汽油|柴油|煤炭|煤价|电价|电力供应|限电|停电|电网|核能|核电|铀|欧佩克|战略石油储备|黄金|期金|现货金|金价|白银|银价|铜价|铜矿|电解铜|精炼铜|铝价|铝土矿|镍价|镍矿|锂价|锂矿|稀土|铁矿|钢价|大宗商品|粮价|粮食价格|小麦|大豆|粮食出口|粮食产量|秋粮|(?<![a-z0-9])(?:WTI|Brent|OPEC\+?|LNG|SPR|COMEX|LME)(?![a-z0-9])|(?<![a-z0-9])(?:crude|oil (?:prices?|futures?|supply|exports?)|natural gas|gasoline|diesel|coal|uranium|power (?:grid|prices?|outage)|energy (?:prices?|supply|crisis)|gold|silver|copper|aluminum|aluminium|nickel|lithium|rare earths?|iron ore|commodit(?:y|ies)|grain (?:harvest|exports?|prices?)|wheat|soybeans?|corn futures?)(?![a-z0-9])/
++/原油|石油|油价|油轮|天然气|液化天然气|能源|油气|炼油|汽油|柴油|煤炭|煤价|电价|电力|限电|停电|电网|核能|核电|铀|欧佩克|期金|现货金|金价|银价|铜价|铜矿|电解铜|精炼铜|铝价|铝土矿|镍价|镍矿|锂价|锂矿|稀土|铁矿|钢价|大宗商品|粮价|粮食|秋粮|(?<![a-z0-9])(?:WTI|Brent|OPEC|LNG|SPR|COMEX|LME|crude|gasoline|diesel|uranium|prices?|futures?|exports?|imports?|supply|demand|output|production|inventor(?:y|ies)|reserves?|refiner(?:y|ies)|pipeline|energy|commodity|commodities|spot|oz|bbl)(?![a-z0-9])/
 
-/宇树|王兴兴|\bUnitree\b/ => 宇树机器人
+[geopolitics_logistics_disruption]
+/地缘政治|战争|停火|空袭|军事冲突|导弹袭击|武装冲突|封锁|红海|霍尔木兹|苏伊士|巴拿马运河|台海|台湾海峡|航运|货运|海运|运价|港口|铁路货物|运输规程|空域|航线中断|罢工|供应中断|供应链中断|工厂火灾|工厂爆炸|矿山事故|重大停产|(?<![a-z0-9])(?:geopolitic|war|ceasefire|airstrikes?|missile attack|military conflict|blockade|Red Sea|Hormuz|Suez|Panama Canal|Taiwan Strait|shipping|freight|tanker|ports?|airspace|supply (?:chain )?disruption|factory (?:fire|explosion)|labor strike|labour strike|production halt|earthquake|hurricane)(?![a-z0-9])/
 
-/智元|灵犀|稚晖君|彭志辉|AgiBot/ => 智元机器人
-/众擎|EngineAI|赵同阳/ => 众擎机器人
+[ai_compute_memory_semis]
+/人工智能|大模型|生成式|算力|数据中心|智算中心|云计算|芯片|半导体|晶圆|光刻|先进封装|存储芯片|内存|闪存|高带宽存储|液冷|光模块|光互连|硅光|光刻胶|电子特气|芯片材料|晶圆代工|晶圆厂|鸿蒙|(?<![a-z0-9])(?:AI|AGI|GPU|CPU|TPU|NPU|ASIC|HBM[0-9a-z]*|DRAM|NAND|DDR[0-9a-z]*|GDDR[0-9a-z]*|LPDDR[0-9a-z]*|EUV|DUV|CoWoS|H200|H100|B200|GB200|GB300|NVLink)(?![a-z0-9])|(?<![a-z0-9])(?:artificial intelligence|large language models?|generative|semiconductors?|(?:AI|computer|silicon|memory|semiconductor) chips?|chip(?:makers?|making| manufacturing| design)|wafer|foundry|memory (?:chips?|prices?|market|capacity|supply|demand|modules?|manufacturing|technology)|flash storage|data ?cent(?:er|re)s?|cloud computing|hyperscalers?|advanced packaging|lithography|optical interconnect|silicon photonics|liquid cooling)(?![a-z0-9])/
 
-/黑神话|冯骥/ => 黑神话悟空
+[kr_jp_ai_memory_semis]
+/SK\s*(?:海力士|하이닉스)|海力士|三星电子|삼성전자|Samsung Electronics|\bSK\s*Hynix\b|铠侠|鎧俠|キオクシア|\bKioxia\b|东京电子|東京エレクトロン|\bTokyo Electron\b|爱德万|アドバンテスト|\bAdvantest\b|瑞萨|ルネサス|\bRenesas\b|索喜|\bSocionext\b|住友电工|住友電工|信越化学|信越化學|信越化学工業|\bShin.?Etsu\b|迪思科|ディスコ|\bDisco Corp|罗姆|ローム|\bROHM\b|\bSUMCO\b|胜高|レーザーテック|\bLasertec\b|イビデン|揖斐电|\bIbiden\b|レゾナック|昭和电工|\bResonac\b|\bHanmi\b|韩美半导体|\bHana Micron\b|\bDB HiTek\b|\bSFA Semicon\b|\bISC Co\b|\bPSK Holdings\b/
 
-/影之刃零|梁其伟/ => 影之刃零
+[tw_eu_equipment_supply_chain]
+/台积电|台積電|台湾积体电路|台湾積體電路|(?<![a-z0-9])(?:TSMC|Taiwan Semiconductor|ASML|ASM International|BESI|BE Semiconductor|Infineon|STMicroelectronics|NXP|Soitec|Siltronic|UMC|GlobalWafers|MediaTek|Foxconn|Hon Hai)(?![a-z0-9])|阿斯麦|阿斯麥|恩智浦|英飞凌|英飛凌|意法半导体|联电|聯電|世界先进|世界先進|力积电|力積電|联发科|聯發科|日月光|矽品|环球晶|環球晶|鸿海|鴻海|富士康/
 
-/三体|流浪地球|刘慈欣|郭帆/ => 三体/流浪地球
+[company_financial_events]
+/财报|业绩|盈利|净利润|营收|营业收入|每股收益|业绩预告|业绩指引|盈利预警|业绩快报|利润预警|资本开支|资本支出|研发投入|扩产|产能|订单|合同金额|中标|交付量|交付新车|回购|分红|派息|并购|收购|兼并|资产出售|资产剥离|融资|再融资|增资|定增|配股|上市|退市|停牌|复牌|破产|裁员|重组|股权激励|管理层变动|董事长辞职|CEO辞职|审计意见|财务造假|会计违规|募资|减持|增持|(?<![a-z0-9])(?:earnings|revenue|profit|net income|EPS|guidance|outlook (?:cut|rais)|profit warning|capex|capital expenditure|capacity|orders?|contracts?|deliver(?:y|ies|ed)|buybacks?|repurchase|dividends?|merger|acquisition|takeover|divest|financing|capital rais|IPO|listing|delisting|bankruptcy|layoffs?|restructur|insider (?:sales?|buying)|accounting (?:fraud|restatement)|CEO resign)(?![a-z0-9])/
++/公司|企业|集团|股份|股票|股价|财报|业绩|盈利|净利润|营收|营业收入|每股收益|资本开支|资本支出|研发投入|融资|回购|分红|派息|并购|增资|定增|配股|上市|退市|破产|财务|审计|股权|募资|亿元|亿美元|(?<![a-z0-9])(?:company|companies|corporation|corp|inc|earnings|revenue|profit|income|EPS|shares?|stocks?|guidance|capex|buybacks?|dividends?|merger|IPO|bankruptcy|million|billion|financing|capital|CEO)(?![a-z0-9])/
 
-申奥
+[us_cn_company_entities]
+/英伟达|英偉達|微软|微軟|谷歌|亚马逊|亞馬遜|博通|美光|台积电|特斯拉|英特尔|英特爾|高通|奈飞|奈飛|超威|超微电脑|甲骨文|赛富时|戴尔|戴爾|惠普|美满电子|安森美|德州仪器|应用材料|泛林|科磊|华为|華為|中芯国际|中芯國際|华虹|華虹|长江存储|長江存儲|长鑫存储|長鑫存儲|北方华创|中微公司|拓荆|盛美|寒武纪|海光|景嘉微|浪潮信息|中际旭创|新易盛|天孚通信|工业富联|宁德时代|寧德時代|比亚迪|比亞迪|蔚来|蔚來|小鹏|小鵬|理想汽车|零跑|小米|阿里巴巴|腾讯|騰訊|百度|京东|京東|美团|拼多多|字节跳动|智谱|MiniMax|摩根大通|高盛|伯克希尔|贵州茅台|泸州老窖|招商银行|工商银行|中国平安|中国石油|中国石化|中国海油|恒瑞医药|迈瑞医疗|药明康德|中远海控|立讯精密|歌尔|韦尔|兆易创新|澜起科技|佰维|江波龙|龙芯|(?<![a-z0-9])(?:NVIDIA|AMD|Microsoft|Alphabet|Google|Amazon|Broadcom|Micron|TSMC|Tesla|Intel|Qualcomm|Netflix|Oracle|Salesforce|Dell|Hewlett Packard|Marvell|ON Semiconductor|Texas Instruments|Applied Materials|Lam Research|KLA|Super Micro|OpenAI|Anthropic|DeepSeek|Huawei|SMIC|YMTC|CXMT|Naura|AMEC|Cambricon|Hygon|Inspur|CATL|BYD|NIO|XPeng|Li Auto|Leapmotor|Xiaomi|Alibaba|Tencent|Baidu|JD\.com|Meituan|PDD|ByteDance|Zhipu|JPMorgan|Goldman Sachs|Berkshire Hathaway)(?![a-z0-9])/
++/公司|企业|集团|科技|汽车|业务|产品|模型|审查|调查|客户|推出|发布|官宣|销量|手机|终端|交付|财报|业绩|营收|盈利|股价|股票|股份|芯片|半导体|存储|人工智能|大模型|数据中心|云计算|产能|订单|并购|收购|回购|分红|资本开支|融资|裁员|监管|供应链|公告|申报|(?<![a-z0-9])(?:AI|GPU|HBM|DRAM|NAND|EPS|Gemini|Copilot|ChatGPT|company|companies|corp|inc|earnings|revenue|profit|shares?|stocks?|semiconductor|chips?|memory|guidance|capex|buyback|acquisition|financing|layoffs?|regulation|data centers?|cloud|production|capacity|orders?|deliveries|delivered|launch|unveils?|announces?|products?|models?|review|investigation|sales|supply chain|Form[ -]*(?:4|6-K|8-K|10-K|10-Q|20-F|40-F))(?![a-z0-9])/
 
-/京东|刘强东|\bJD\b|\bJingdong\b/ => 京东
+[ambiguous_company_context]
+/苹果|蘋果|三星|삼성|索尼|ソニー|软银|軟銀|ソフトバンク|乐天|樂天|楽天|佳能|キヤノン|尼康|ニコン|东芝|東芝|(?<![a-z0-9])(?:Apple|Samsung|Sony|SoftBank|Rakuten|Canon|Nikon|Toshiba|Meta|Facebook|DISCO)(?![a-z0-9])/
++/财报|业绩|营收|盈利|股价|股票|证券|股份|芯片|半导体|内存|存储|人工智能|大模型|数据中心|云计算|光刻|量产|产能|订单|并购|收购|回购|分红|资本开支|融资|裁员|监管|发布会|手机|旗舰|终端|供应链|(?<![a-z0-9])(?:AI|GPU|HBM|DRAM|NAND|iPhone|iPad|MacBook|EUV|EPS)(?![a-z0-9])|(?<![a-z0-9])(?:earnings|revenue|profit|shares?|stocks?|semiconductor|chips?|memory|guidance|capex|buyback|acquisition|financing|layoff|regulat|data cent|cloud|lithography|production|capacity|orders?|smartphone|supply chain)(?![a-z0-9])/
 
-/字节|张一鸣|梁汝波|抖音|\bByteDance\b|\bTikTok\b|\bDouyin\b|\bLark\b|\bCapCut\b/ => 字节跳动
+[china_a_markets]
+/A股|A 股|沪深|上证|深证|创业板|科创板|北交所|上交所|深交所|港股|恒生|中概股|互联互通|沪股通|深股通|沪港通|深港通|证券|券商|金融市场|股市|股指|股票|股价|成交额|融资融券|两融|股权质押|指数基金|公募基金|私募基金|(?<![a-z0-9])(?:ETF|CSI\s*300|SSE|SZSE|STAR Market|ChiNext)(?![a-z0-9])|(?<![a-z0-9])(?:A.shares?|China stocks?|Chinese equities|Hong Kong stocks?|Hang Seng|Shanghai Composite|Stock Connect)(?![a-z0-9])/
 
-/腾讯|鹅厂|马化腾|微信|QQ|天美|阅文集团|微众银行|\bTencent\b|\bPony Ma\b|\bWeChat\b|\bLightSpeed\b|\bWeBank\b/ => 腾讯
+[us_equity_markets]
+/美股|美股期指|纳斯达克|納斯達克|标普|標普|道琼斯|道瓊斯|美股熔断|风险偏好|风险溢价|避险|日经225|日經225|东证指数|東証指数|韩国综合指数|(?<![a-z0-9])(?:S&P\s*500|NASDAQ|NYSE|DJIA|Russell\s*2000|VIX|KOSPI|KOSDAQ|Nikkei\s*225|TOPIX)(?![a-z0-9])|(?<![a-z0-9])(?:US (?:stocks?|equities)|U\.S\. (?:stocks?|equities)|stock market|stock futures?|equity (?:market|futures)|Dow Jones|risk (?:appetite|premium|aversion)|sell.off|market rout)(?![a-z0-9])/
 
-/qwen|minimax|glm/ => 国产开源模型
-
-/特斯拉|马斯克|\bTesla\b|\bElon Musk\b|\bCybertruck\b|\bModel 3\b|\bModel Y\b|\bModel S\b|\bModel X\b|\bFSD\b/ => 特斯拉
-
-/英伟达|黄仁勋|\bNVIDIA\b|\bGeForce\b|\bRTX\b|\bCUDA\b|\bJensen Huang\b/ => 英伟达
-/苏姿丰|锐龙|霄龙|\bAMD\b|\bRyzen\b|\bEPYC\b|\bRadeon\b|\bLisa Su\b/ => AMD
-
-/微软|\bMicrosoft\b|\bWindows\b|\bAzure\b|\bSatya Nadella\b|\bCopilot\b/ => 微软
-/谷歌|皮查伊|安卓|油管|\bGoogle\b|\bAlphabet\b|\bAndroid\b|\bChrome\b|\bYouTube\b|\bGemini\b|\bDeepMind\b|\bWaymo\b/ => 谷歌
-/库克|\biPhone\b|\biPad\b|\bMacBook\b|\biOS\b|\bVision Pro\b|\bAirPods\b|\bApple\b|\bTim Cook\b/ => 苹果
-
-/\bOpenAI\b|\bChatGPT\b|\bSora\b|\bDALL-E\b|\bSam Altman\b|\bGreg Brockman\b/ => OpenAI
-/\bAnthropic\b|\bClaude\b|\bDario Amodei\b/ => Claude
-
-
-# ═══════════════════════════════════════════════════════════════
-#                         国家与地区
-# ═══════════════════════════════════════════════════════════════
-
-[中国]
-国产
-中国
-
-[东亚]
-日本
-朝鲜
-韩国
-
-[北美]
-美国
-加拿大
-
-[西欧]
-法国
-英国
-
-/俄罗斯|俄国/ => 俄罗斯
-
-印度
-
-
-# ═══════════════════════════════════════════════════════════════
-#                         科技领域
-# ═══════════════════════════════════════════════════════════════
-
-[AI 相关]
-/(?<![a-zA-Z])ai(?![a-zA-Z])/
-人工智能
-
-[芯片]
-芯片
-光刻机
-半导体
-
-/水电|雅鲁藏布江/ => 水电
-/光伏|太阳能/ => 光伏
-核能
-能源
-
-/自动驾驶|无人驾驶|智驾/ => 自动驾驶
-
-机器人
-/机械狗|四足/ => 机器狗
-具身智能
-
-/月球|登月|火星|宇宙|飞船|航天|空间站|卫星/ => 航天
-
-# 前沿科技
-量子
-脑机
-基因
-
-# 产业政策
-生产力
+[sector_industry_transmission]
+/汽车销量|汽车销售|新能源车|电动车|电池|储能|充电桩|光伏|风电|太阳能|机器人|自动驾驶|消费电子|智能手机|手机销量|卫星通信|卫星消息|终端设备|通信技术|Mate\s*90|XMAGE|睿影|游戏版号|游戏收入|广告收入|电商|零售商|票房|电影票|药品审批|新药|临床试验|医保政策|医疗器械|疫苗|创新药|航空订单|飞机订单|(?<![a-z0-9])(?:vehicle (?:sales|deliveries)|EV sales|electric vehicles?|batter(?:y|ies)|energy storage|solar|wind power|robotics?|autonomous driving|consumer electronics|smartphone|satellite (?:communication|messages)|box office|ad revenue|retailers?|drug approval|clinical trials?|vaccine|medical devices?|aircraft orders?)(?![a-z0-9])/

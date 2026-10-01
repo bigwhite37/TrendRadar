@@ -121,7 +121,8 @@ class DataFetcher:
                     url,
                     proxies=proxies,
                     headers=self.DEFAULT_HEADERS,
-                    timeout=10,
+                    # A local self-hosted adapter may retry its upstream fetch first.
+                    timeout=45 if urlparse(self.api_url).hostname in ("127.0.0.1", "localhost", "::1") else 10,
                 )
                 response.raise_for_status()
 

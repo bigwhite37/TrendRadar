@@ -297,9 +297,11 @@ class SQLiteStorageMixin:
 
             # 记录抓取信息
             cursor.execute("""
-                INSERT OR REPLACE INTO crawl_records
+                INSERT INTO crawl_records
                 (crawl_time, total_items, created_at)
                 VALUES (?, ?, ?)
+                ON CONFLICT(crawl_time) DO UPDATE SET
+                    total_items = excluded.total_items, created_at = excluded.created_at
             """, (data.crawl_time, total_items, now_str))
 
             # 获取刚插入的 crawl_record 的 ID
@@ -914,9 +916,11 @@ class SQLiteStorageMixin:
 
             # 记录抓取信息
             cursor.execute("""
-                INSERT OR REPLACE INTO rss_crawl_records
+                INSERT INTO rss_crawl_records
                 (crawl_time, total_items, created_at)
                 VALUES (?, ?, ?)
+                ON CONFLICT(crawl_time) DO UPDATE SET
+                    total_items = excluded.total_items, created_at = excluded.created_at
             """, (data.crawl_time, total_items, now_str))
 
             # 记录抓取状态
